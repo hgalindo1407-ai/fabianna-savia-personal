@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from agent.brain import generar_respuesta
 from agent.memory import inicializar_db, guardar_mensaje, obtener_historial
 from agent.providers import obtener_proveedor
+from agent.admin import vista_conversaciones
 
 load_dotenv(override=True)
 
@@ -42,6 +43,12 @@ app = FastAPI(
 @app.get("/")
 async def health_check():
     return {"status": "ok", "service": "savia-ia"}
+
+
+@app.get("/admin", response_class=None)
+async def admin(key: str | None = None):
+    """Panel para revisar conversaciones. Requiere ?key=ADMIN_PASSWORD"""
+    return await vista_conversaciones(key)
 
 
 @app.get("/webhook")
