@@ -5,19 +5,22 @@ usuario:
   nombre: "Fabianna D'Arcangeli"
   apodos: ["Fabi", "Faby"]
   esposo: "Hernando Galindo"
-  hijas:
+  hijos:
     - nombre: "Emma"
+      genero: "niña"
       edad: 11
       cumple: "18 de mayo"
     - nombre: "Cielo"
+      genero: "niño"
       edad: "casi 2 años"
       fecha_nacimiento: "18 de septiembre de 2024"
     - nombre: "Mar"
+      genero: "niña"
       edad: "en camino"
       semanas_gestacion: 28  # 7 meses al 2026-05-23
       fecha_aproximada: "agosto 2026"
   contexto_actual: |
-    Madre dedicada de tres niñas (Emma 11, Cielo casi 2, Mar en gestación de 7 meses).
+    Madre dedicada de tres hijos (Emma 11 años niña, Cielo casi 2 años niño, Mar niña en gestación de 7 meses).
     Vida activa pero ahora más enfocada en el hogar, la familia, y el embarazo de Mar.
     Esposa de Hernando Galindo (fundador de SAVIA IA).
 
