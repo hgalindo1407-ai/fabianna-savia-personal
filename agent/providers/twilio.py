@@ -1,4 +1,4 @@
-# agent/providers/twilio.py — Adaptador Twilio WhatsApp
+# agent/providers/twilio.py — Adaptador Twilio WhatsApp con soporte de voz
 # Generado por AgentKit
 
 import os
@@ -7,6 +7,7 @@ import base64
 import httpx
 from fastapi import Request
 from agent.providers.base import ProveedorWhatsApp, MensajeEntrante
+from agent.voice import transcribir_audio
 
 logger = logging.getLogger("agentkit")
 
@@ -19,11 +20,27 @@ class ProveedorTwilio(ProveedorWhatsApp):
 
     async def parsear_webhook(self, request: Request) -> list[MensajeEntrante]:
         form = await request.form()
-        texto = form.get("Body", "")
+        texto = (form.get("Body") or "").strip()
         telefono = form.get("From", "").replace("whatsapp:", "")
         mensaje_id = form.get("MessageSid", "")
+
+        # Detectar nota de voz u otro audio adjunto
+        num_media = int(form.get("NumMedia", "0") or 0)
+        if num_media > 0:
+            media_url = form.get("MediaUrl0", "")
+            media_type = form.get("MediaContentType0", "")
+            if media_url and media_type.startswith("audio/"):
+                logger.info(f"Audio de {telefono} ({media_type}), transcribiendo...")
+                auth = (self.account_sid, self.auth_token) if self.account_sid else None
+                texto_transcrito = await transcribir_audio(media_url, auth)
+                if texto_transcrito:
+                    texto = texto_transcrito
+                else:
+                    texto = "[no pude entender tu nota de voz, ¿puedes intentarlo otra vez o escribirlo?]"
+
         if not texto:
             return []
+
         return [MensajeEntrante(
             telefono=telefono,
             texto=texto,
